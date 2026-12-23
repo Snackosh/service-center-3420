@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: service-center-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-service_center}
+      POSTGRES_USER: ${POSTGRES_USER:-service_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_password}
+    ports: ["5432:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-service_user} -d ${POSTGRES_DB:-service_center}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  app:
+    build: {context: ., dockerfile: Dockerfile}
+    container_name: service-center-app
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-service_user}:${POSTGRES_PASSWORD:-local_dev_password}@db:5432/${POSTGRES_DB:-service_center}
+      APP_TITLE: "Информационная система сервисного центра"
+      K_VALUE: "3420"
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-local-development-secret-change-before-deployment}
+    ports: ["8000:8000"]
+    volumes:
+      - ./backend:/app/backend
+      - ./frontend:/app/frontend
+      - ./migrations:/app/migrations
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["sh", "-c", "alembic upgrade head && uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload"]
+volumes:
+  postgres_data:

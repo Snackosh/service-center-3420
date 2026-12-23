@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+actor "Посетитель" as Visitor
+actor "Авторизованный пользователь" as Account
+actor "Пользователь" as User
+actor "Администратор" as Admin
+User --|> Account
+Admin --|> Account
+
+rectangle "Информационная система сервисного центра" {
+  usecase "Войти" as Login
+  usecase "Выйти" as Logout
+  usecase "Просмотреть каталог услуг" as Catalog
+  usecase "Найти услугу" as Search
+  usecase "Фильтровать услуги по цене" as Filter
+  usecase "Открыть карточку услуги" as ServiceCard
+  usecase "Рассчитать стоимость" as Calculate
+  usecase "Создать заявку на ремонт" as CreateRequest
+  usecase "Просмотреть свои заявки" as OwnRequests
+  usecase "Открыть карточку заявки" as RequestCard
+  usecase "Изменить свою заявку" as EditRequest
+  usecase "Управлять услугами" as ManageServices
+  usecase "Просмотреть все заявки" as AllRequests
+  usecase "Изменить статус заявки" as ChangeStatus
+  usecase "Назначить мастера" as AssignTechnician
+  usecase "Сформировать отчёт за 3420 дней" as Report
+}
+
+Visitor --> Login
+Account --> Logout
+Account --> Catalog
+Account --> ServiceCard
+Account --> CreateRequest
+User --> OwnRequests
+User --> RequestCard
+User --> EditRequest
+Admin --> ManageServices
+Admin --> AllRequests
+Admin --> ChangeStatus
+Admin --> AssignTechnician
+Admin --> Report
+Search ..> Catalog : <<extend>>
+Filter ..> Catalog : <<extend>>
+ServiceCard ..> Calculate : <<include>>
+CreateRequest ..> Calculate : <<include>>
+@enduml

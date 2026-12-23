@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сервисный центр · 3420</title><link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><div class="brand-mark">СЦ</div><div><div class="brand-title">Сервисный центр</div><div class="brand-subtitle">Информационная система · вариант 3420</div></div><div class="top-actions"><span id="user-label" class="user-label"></span><button id="logout" class="btn btn-outline hidden">Выйти</button></div></div></header>
+<main class="container">
+  <div id="notice" class="notice hidden" role="status"></div>
+  <section id="auth-view" class="auth-card">
+    <div class="eyebrow">ВХОД В СИСТЕМУ</div><h1>Добро пожаловать</h1><p class="muted">Войдите или создайте аккаунт клиента.</p>
+    <form id="login-form" class="form-grid"><label>Email<input name="email" type="email" required value="user@service.local"></label><label>Пароль<input name="password" type="password" required value="User12345!"></label><button class="btn btn-primary" type="submit">Войти</button></form>
+    <details class="register-details"><summary>Создать аккаунт</summary><form id="register-form" class="form-grid"><label>ФИО<input name="full_name" required minlength="2"></label><label>Телефон<input name="phone" required></label><label>Email<input name="email" type="email" required></label><label>Пароль (не менее 8 символов)<input name="password" type="password" minlength="8" required></label><button class="btn btn-primary" type="submit">Зарегистрироваться</button></form></details>
+    <p class="hint">Демо-пользователь: user@service.local / User12345!<br>Демо-администратор: admin@service.local / Admin12345!</p>
+  </section>
+  <section id="app-view" class="hidden">
+    <div class="page-heading"><div><div class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</div><h1 id="welcome-title">Заявки на ремонт</h1><p class="muted">Создание, просмотр и редактирование заявок сервисного центра.</p></div><span class="role-pill" id="role-pill"></span></div>
+    <nav class="tabs"><button class="tab active" data-tab="requests">Заявки</button><button class="tab" data-tab="new">Новая заявка</button><button class="tab hidden" id="report-tab" data-tab="report">Отчёт</button></nav>
+    <section id="tab-requests" class="panel">
+      <div class="panel-head"><div><h2>Список заявок</h2><p class="muted small">Фильтр по сумме: 171 000–513 000 ₽</p></div><button class="btn btn-secondary" id="refresh">Обновить</button></div>
+      <div class="filters"><label>От, ₽<input id="filter-min" type="number" value="171000"></label><label>До, ₽<input id="filter-max" type="number" value="513000"></label><label>Статус<select id="filter-status"><option value="">Все статусы</option><option value="new">Новая</option><option value="diagnostics">Диагностика</option><option value="in_repair">В ремонте</option><option value="waiting_parts">Ожидание деталей</option><option value="completed">Завершена</option><option value="cancelled">Отменена</option></select></label><button id="apply-filter" class="btn btn-primary">Применить</button></div>
+      <div class="table-wrap"><table><thead><tr><th>№</th><th>Заявка</th><th>Техника</th><th>Статус</th><th>Сумма</th><th>Мастер</th></tr></thead><tbody id="request-rows"><tr><td colspan="6" class="empty">Войдите, чтобы загрузить заявки.</td></tr></tbody></table></div>
+      <div class="pagination"><span id="page-info" class="muted small"></span><div><button id="prev-page" class="btn btn-outline" disabled>Назад</button><button id="next-page" class="btn btn-outline" disabled>Далее</button></div></div>
+    </section>
+    <section id="tab-new" class="panel hidden"><h2>Новая заявка</h2><form id="create-form" class="form-grid two-col"><label>Название заявки<input name="title" required minlength="3" placeholder="Например, ремонт ноутбука"></label><label>Тип техники<input name="equipment_type" required placeholder="Ноутбук, смартфон…"></label><label>Стоимость, ₽<input name="total_amount" type="number" min="0" step="0.01" value="200000" required></label><label class="wide">Описание<textarea name="description" rows="3" placeholder="Опишите неисправность"></textarea></label><div class="wide"><button class="btn btn-primary" type="submit">Создать заявку</button></div></form></section>
+    <section id="tab-report" class="panel hidden"><div class="panel-head"><div><h2>Отчёт за период</h2><p class="muted small">По умолчанию — 3420 дней согласно варианту.</p></div><button id="load-report" class="btn btn-primary">Сформировать отчёт</button></div><div id="report-content" class="report-grid"><div class="report-card"><span>Период</span><strong>3420 дней</strong></div><div class="report-card"><span>Заявок</span><strong>—</strong></div><div class="report-card"><span>Завершено</span><strong>—</strong></div><div class="report-card"><span>Сумма</span><strong>—</strong></div></div></section>
+  </section>
+</main>
+<div id="detail-modal" class="modal hidden"><div class="modal-card"><div class="panel-head"><div><div class="eyebrow">КАРТОЧКА ЗАЯВКИ</div><h2 id="detail-title">Заявка</h2></div><button id="close-detail" class="close-btn" aria-label="Закрыть">×</button></div><form id="detail-form" class="form-grid"><label>Название<input name="title" required></label><label>Тип техники<input name="equipment_type" required></label><label>Стоимость, ₽<input name="total_amount" type="number" min="0" step="0.01" required></label><label>Статус<select name="status" id="detail-status"><option value="new">Новая</option><option value="diagnostics">Диагностика</option><option value="in_repair">В ремонте</option><option value="waiting_parts">Ожидание деталей</option><option value="completed">Завершена</option><option value="cancelled">Отменена</option></select></label><label class="wide">Описание<textarea name="description" rows="4"></textarea></label><p class="muted small wide" id="detail-meta"></p><div class="wide modal-actions"><button class="btn btn-primary" type="submit">Сохранить изменения</button><button class="btn btn-outline" type="button" id="discount-check">Рассчитать скидку</button></div><p id="discount-result" class="hint wide"></p></form></div></div>
+<footer>Зачётка: 3420 · Информационная система сервисного центра</footer>
+<script src="/static/app.js"></script>
+</body></html>

@@ -1,0 +1,69 @@
+erDiagram
+    ROLES ||--o{ USERS : assigns
+    USERS ||--o{ SESSIONS : opens
+    USERS ||--o{ REPAIR_REQUESTS : creates
+    DEVICE_TYPES ||--o{ REPAIR_REQUESTS : classifies
+    TECHNICIANS ||--o{ REPAIR_REQUESTS : handles
+    REPAIR_REQUESTS ||--o{ REQUEST_SERVICES : contains
+    SERVICES ||--o{ REQUEST_SERVICES : included_in
+
+    ROLES {
+      int id PK
+      string code UK
+    }
+    USERS {
+      int id PK
+      string email UK
+      string name
+      string password_hash
+      int role_id FK
+    }
+    SESSIONS {
+      string token_hash PK
+      int user_id FK
+      datetime expires_at
+    }
+    DEVICE_TYPES {
+      int id PK
+      string name UK
+    }
+    TECHNICIANS {
+      int id PK
+      string name
+      string specialization
+      string phone
+      boolean active
+    }
+    SERVICES {
+      int id PK
+      string name
+      text description
+      decimal price
+      int duration_hours
+      boolean active
+    }
+    REPAIR_REQUESTS {
+      int id PK
+      int user_id FK
+      int device_type_id FK
+      int technician_id FK
+      string device_brand
+      string device_model
+      text problem_description
+      string status
+      decimal amount
+      int discount_percent
+      decimal total
+      datetime created_at
+      datetime updated_at
+    }
+    REQUEST_SERVICES {
+      int request_id PK, FK
+      int service_id PK, FK
+      int quantity
+      decimal unit_price
+    }
+    SEED_RUNS {
+      string name PK
+      datetime completed_at
+    }

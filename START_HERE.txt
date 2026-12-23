@@ -1,0 +1,44 @@
+ПОЛНЫЙ ПРОЕКТ: ИНФОРМАЦИОННАЯ СИСТЕМА СЕРВИСНОГО ЦЕНТРА (K=3420)
+
+ВАЖНО: этот архив уже содержит весь проект и исправления. Отдельные патчи
+service_center_login_fix.zip и service_center_test_patch.zip применять не нужно.
+
+1. Распакуйте архив в отдельную папку, например:
+   C:\\Users\\<ваш_пользователь>\\Downloads\\service_center_project_complete
+
+2. Откройте в VS Code ИМЕННО эту папку. В корне должны сразу быть видны:
+   compose.yaml, Dockerfile, backend, frontend, migrations, tests.
+   Не открывайте вложенную папку с таким же названием.
+
+3. Убедитесь, что Docker Desktop запущен. В терминале VS Code выполните:
+   docker compose up --build -d
+
+4. Когда контейнеры запустятся, заполните демонстрационные данные:
+   docker compose exec app python -m backend.app.seed
+   Команду заполнения достаточно выполнить один раз для новой базы.
+
+5. Откройте:
+   Сайт:       http://localhost:8000
+   API docs:   http://localhost:8000/docs
+   Проверка:   http://localhost:8000/health
+
+Демонстрационные учётные записи:
+   Администратор: admin@service.local / Admin12345!
+   Пользователь:  user@service.local  / User12345!
+
+ТЕСТЫ
+После сборки образа папка tests включена внутрь контейнера. Выполните:
+   docker compose exec app python -m pytest -q
+
+Проверка покрытия (если pytest-cov установлен, он есть в requirements.txt):
+   docker compose exec app python -m pytest -q --cov=backend.app --cov-report=term-missing
+
+Остановка:
+   docker compose down
+
+Не используйте `docker compose down -v`, если хотите сохранить данные базы.
+
+Примечание: до сдачи необходимо запустить тесты именно на вашем компьютере,
+сохранить фактический вывод pytest/coverage и убедиться, что процент покрытия
+соответствует требованию преподавателя (не менее 60%). Включение тестов в архив
+само по себе не подтверждает процент покрытия.
