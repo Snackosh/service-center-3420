@@ -10,7 +10,6 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
-from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from backend.app.business import K, DISCOUNT_PERCENT, DISCOUNT_THRESHOLD, FILTER_MIN, FILTER_MAX, REPORT_PERIOD_DAYS, SEED_RECORDS, calculate_discount, can_edit_request
