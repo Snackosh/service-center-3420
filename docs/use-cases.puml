@@ -1,46 +1,80 @@
 @startuml
 left to right direction
 actor "Посетитель" as Visitor
-actor "Авторизованный пользователь" as Account
 actor "Пользователь" as User
 actor "Администратор" as Admin
-User --|> Account
-Admin --|> Account
 
-rectangle "Информационная система сервисного центра" {
+rectangle "Информационная система сервисного центра · K=3420" {
+  usecase "Зарегистрироваться" as Register
   usecase "Войти" as Login
   usecase "Выйти" as Logout
-  usecase "Просмотреть каталог услуг" as Catalog
-  usecase "Найти услугу" as Search
-  usecase "Фильтровать услуги по цене" as Filter
-  usecase "Открыть карточку услуги" as ServiceCard
-  usecase "Рассчитать стоимость" as Calculate
-  usecase "Создать заявку на ремонт" as CreateRequest
+  usecase "Получить данные профиля" as Profile
+  usecase "Получить параметры варианта" as Variant
+
+  usecase "Создать заявку" as CreateRequest
   usecase "Просмотреть свои заявки" as OwnRequests
+  usecase "Отфильтровать заявки\nпо сумме и статусу" as FilterRequests
+  usecase "Переключать страницы\nсписка заявок" as Paginate
   usecase "Открыть карточку заявки" as RequestCard
-  usecase "Изменить свою заявку" as EditRequest
-  usecase "Управлять услугами" as ManageServices
+  usecase "Редактировать свою заявку" as EditOwnRequest
+  usecase "Предварительно рассчитать скидку" as Discount
+
   usecase "Просмотреть все заявки" as AllRequests
+  usecase "Редактировать заявку" as EditAnyRequest
   usecase "Изменить статус заявки" as ChangeStatus
-  usecase "Назначить мастера" as AssignTechnician
-  usecase "Сформировать отчёт за 3420 дней" as Report
+  usecase "Удалить заявку" as DeleteRequest
+  usecase "Просмотреть и добавить мастеров" as Masters
+  usecase "Просмотреть и добавить услуги" as Services
+  usecase "Просмотреть клиентов" as Customers
+  usecase "Сформировать отчёт\nза период до 3420 дней" as Report
 }
 
+Visitor --> Register
 Visitor --> Login
-Account --> Logout
-Account --> Catalog
-Account --> ServiceCard
-Account --> CreateRequest
+Visitor --> Variant
+User --> Logout
+Admin --> Logout
+User --> Profile
+Admin --> Profile
+
+User --> CreateRequest
+Admin --> CreateRequest
 User --> OwnRequests
+User --> FilterRequests
+User --> Paginate
 User --> RequestCard
-User --> EditRequest
-Admin --> ManageServices
+User --> EditOwnRequest
+User --> Discount
+
 Admin --> AllRequests
+Admin --> FilterRequests
+Admin --> Paginate
+Admin --> RequestCard
+Admin --> EditAnyRequest
 Admin --> ChangeStatus
-Admin --> AssignTechnician
+Admin --> DeleteRequest
+Admin --> Masters
+Admin --> Services
+Admin --> Customers
 Admin --> Report
-Search ..> Catalog : <<extend>>
-Filter ..> Catalog : <<extend>>
-ServiceCard ..> Calculate : <<include>>
-CreateRequest ..> Calculate : <<include>>
+Admin --> Discount
+
+note bottom of Logout
+  Выход выполняется на frontend:
+  JWT удаляется из localStorage.
+end note
+
+note bottom of Masters
+  В API доступны просмотр списка
+  и создание записи мастера.
+  Назначение мастера заявке
+  отдельным endpoint пока не реализовано.
+end note
+
+note bottom of Services
+  В API доступны просмотр списка
+  и создание услуги.
+  Обновление и удаление услуги
+  пока не реализованы.
+end note
 @enduml
